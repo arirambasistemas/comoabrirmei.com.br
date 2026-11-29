@@ -24,6 +24,13 @@ SUFFIX = " | comoabrirmei.com.br"
 UPDATED_ISO = "2026-11-29"
 UPDATED_TXT = "29 de novembro de 2026"
 EMAIL = "contato@comoabrirmei.com.br"
+CF_BEACON_TOKEN = "a0fe2d19b9cf46b7bb6888a02e9cfd8c"
+CF_SNIPPET = (
+    f"<!-- Cloudflare Web Analytics --><script type='module' "
+    f"src='https://static.cloudflareinsights.com/beacon.min.js' "
+    f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>"
+    f"<!-- End Cloudflare Web Analytics -->"
+) if not PREVIEW else ""
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 esc = _html.escape
@@ -412,6 +419,7 @@ def document(p, main_html, depth, absolute=False, noindex=False):
 
 {footer_html(depth, absolute)}
 <script src="{asset('app.js', depth, absolute)}" defer></script>
+{CF_SNIPPET}
 </body>
 </html>
 """
@@ -523,6 +531,7 @@ def build_404():
 </main>
 {footer_html(0, True)}
 <script src="{asset('app.js', 0, True)}" defer></script>
+{CF_SNIPPET}
 </body>
 </html>
 """
