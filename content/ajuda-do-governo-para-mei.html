@@ -1,0 +1,49 @@
+<section class="sec" id="governo" aria-labelledby="h-governo">
+  <div class="wrap">
+
+    <div class="tabs" role="tablist" aria-label="Filtrar as ajudas por fase" hidden>
+      <button class="tab tab--all" type="button" role="tab" id="tab-todas" aria-selected="true" aria-controls="gov-panel" data-f="todas">Todas <span class="n"></span></button>
+      <button class="tab tab--on" type="button" role="tab" id="tab-on" aria-selected="false" aria-controls="gov-panel" tabindex="-1" data-f="on">Em funcionamento <span class="n"></span></button>
+      <button class="tab tab--soon" type="button" role="tab" id="tab-soon" aria-selected="false" aria-controls="gov-panel" tabindex="-1" data-f="soon">Aprovado, vale depois <span class="n"></span></button>
+      <button class="tab tab--ann" type="button" role="tab" id="tab-ann" aria-selected="false" aria-controls="gov-panel" tabindex="-1" data-f="ann">Anunciado, sem regras finais <span class="n"></span></button>
+    </div>
+    <p class="tab-count" id="gov-count" aria-live="polite"></p>
+
+    <div class="grid-2" id="gov-panel" role="tabpanel" aria-labelledby="tab-todas" tabindex="0">
+      <article class="card gov" data-status="soon">
+        <span class="chip chip--soon">Aprovado, vale a partir de 1º/1/2027</span>
+        <h3>Perdão de dívidas do boleto</h3>
+        <p>A nova lei cancela as dívidas do boleto mensal (DAS) com a União, com multas e juros, inclusive as que já estão em cobrança. Vale para dívidas criadas até 13 de outubro de 2026. O governo estima que 3,6 milhões de MEIs sejam beneficiados.</p>
+        <p class="small">Para manter o perdão, pague em dia os boletos dos 6 meses seguintes ao início da regra. Não há devolução do que já foi pago. O governo ainda vai publicar as regras de como o perdão será aplicado.</p>
+      </article>
+      <article class="card gov" data-status="on">
+        <span class="chip chip--on">Em funcionamento</span>
+        <h3>Crédito: Pronampe e Procred 360</h3>
+        <p>O Pronampe é um empréstimo com garantia do governo para micro e pequenas empresas. Em 2026, o limite por empresa subiu de R$ 250 mil para R$ 500 mil. O Procred 360 tem juros até 50% menores que os de mercado para MEI e micro que faturam até R$ 360 mil por ano.</p>
+        <p class="small">Procure o seu banco e compare as condições. Nunca pague para “liberar” um empréstimo.</p>
+      </article>
+      <article class="card gov" data-status="on">
+        <span class="chip chip--on">Em funcionamento</span>
+        <h3>Desenrola Pequenos Negócios</h3>
+        <p>Programa para renegociar dívidas com bancos de MEI, microempresas e pequenas empresas. Foi ampliado em maio de 2026.</p>
+        <p class="small">As condições mudam com o tempo. Confirme com o seu banco o que vale hoje.</p>
+      </article>
+      <article class="card gov" data-status="on">
+        <span class="chip chip--on">Em funcionamento</span>
+        <h3>Contrata+Brasil</h3>
+        <p>Site gratuito em que órgãos públicos contratam serviços de MEI, com 272 ocupações cadastradas. A partir de 2027, o valor máximo que o órgão pode contratar direto, por serviço, sobe de R$ 13.098,41 para R$ 32.746,06.</p>
+      </article>
+      <article class="card gov" data-status="ann">
+        <span class="chip chip--ann">Anunciado, sem regras finais</span>
+        <h3>Pix MEI de até R$ 5 mil</h3>
+        <p>Dinheiro direto para o MEI investir no negócio, sem precisar devolver. Foi anunciado em 13 de outubro de 2026 e ainda depende do Congresso. Não encontramos regras de inscrição nem datas de pagamento.</p>
+        <p class="small">Quem pedir dinheiro ou dados para “garantir” o Pix MEI está aplicando golpe.</p>
+      </article>
+      <article class="card gov" data-status="on">
+        <span class="chip chip--on">Em funcionamento</span>
+        <h3>Sebrae e app MEI</h3>
+        <p>O Sebrae orienta o MEI de graça, presencialmente e online. O app MEI, da Receita Federal, serve para gerar o boleto e entregar a declaração anual.</p>
+      </article>
+    </div>
+  </div>
+</section>

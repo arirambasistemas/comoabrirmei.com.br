@@ -1,0 +1,99 @@
+<section class="sec sec--alt" id="prazos" aria-labelledby="h-prazos">
+  <div class="wrap">
+
+    <!-- Sem JavaScript, aparece só esta lista. Com JavaScript, ela dá lugar ao calendário do ano. -->
+    <ul class="dev" id="prazos-lista">
+      <li>
+        <div class="when">Todo dia 20</div>
+        <div>
+          <p><strong>Pague o boleto (DAS) do mês anterior.</strong> Vale mesmo que você não tenha vendido nada.</p>
+          <p>Anote também as vendas do mês no relatório mensal. Se o dia 20 cair em fim de semana ou feriado, o prazo passa para o próximo dia útil.</p>
+          <p class="small">Gere o boleto no Portal do Empreendedor ou no app MEI. Nunca pague boleto recebido por e-mail ou WhatsApp.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">A cada venda para empresa</div>
+        <div>
+          <p><strong>Emita nota fiscal.</strong> Para pessoa física, só se o cliente pedir, e a nota fica dispensada a partir de 2027. <a href="@nota-fiscal-mei">Veja as regras</a>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Até 31 de maio</div>
+        <div>
+          <p><strong>Entregue a declaração anual (DASN-SIMEI)</strong> com o que você faturou no ano anterior. Ela é obrigatória mesmo sem faturamento: nesse caso, informe R$ 0,00.</p>
+          <p class="small">Atrasou? A multa é de 2% ao mês, até no máximo 20% dos tributos declarados.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">O ano todo</div>
+        <div>
+          <p><strong>Siga as regras do MEI.</strong> Fique dentro do limite, tenha só os empregados permitidos, não tenha sócio e atualize no Portal as mudanças de endereço e de atividade.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Se parar de trabalhar</div>
+        <div>
+          <p><strong>Dê baixa no MEI.</strong> É grátis e feita no Portal do Empreendedor. Dívidas de boletos atrasados continuam depois da baixa e precisam ser resolvidas.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cal-app" id="cal" hidden>
+      <div class="cal-grid">
+
+        <div class="cal">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="cal-ant" aria-label="Ano anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <h3 id="cal-titulo" aria-live="polite"></h3>
+            <button type="button" class="cal-nav" id="cal-seg" aria-label="Próximo ano">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="meses" id="cal-meses"></div>
+          <ul class="legend">
+            <li><span class="sw sw--das" aria-hidden="true"></span>Pagar o boleto</li>
+            <li><span class="sw sw--dasn" aria-hidden="true"></span>Declaração anual</li>
+            <li><span class="sw sw--hoje" aria-hidden="true"></span>Hoje</li>
+          </ul>
+          <p class="cal-nota">O dia 20 que cai em fim de semana ou feriado já aparece no próximo dia útil. Vale sempre a data escrita no boleto.</p>
+        </div>
+
+        <div class="agenda" id="cal-agenda">
+          <h3 id="cal-lista-h"></h3>
+          <p class="lead">Todo mês, até o dia 20: pague o boleto (DAS) do mês anterior, mesmo sem ter vendido, e anote as vendas no relatório mensal.</p>
+          <ol class="ev" id="cal-lista" aria-labelledby="cal-lista-h"></ol>
+
+          <h4 class="ev-h">Sem dia marcado</h4>
+          <ul class="ev ev--nd">
+            <li>
+              <span class="pill">A cada venda para empresa</span>
+              <p class="t">Emita nota fiscal</p>
+              <p class="small">Para pessoa física, só se o cliente pedir, e a nota fica dispensada a partir de 2027.</p>
+            </li>
+            <li>
+              <span class="pill">O ano todo</span>
+              <p class="t">Siga as regras do MEI</p>
+              <p class="small">Fique dentro do limite, tenha só os empregados permitidos, não tenha sócio e atualize no Portal as mudanças de endereço e de atividade.</p>
+            </li>
+            <li>
+              <span class="pill">Se parar de trabalhar</span>
+              <p class="t">Dê baixa no MEI</p>
+              <p class="small">É grátis e feita no Portal do Empreendedor. Dívidas de boletos atrasados continuam depois da baixa e precisam ser resolvidas.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="callout callout--soft cal-aviso">
+<!--AVISO-->
+        </div>
+
+      </div>
+    </div>
+
+    <div class="callout callout--soft" id="aviso-fora">
+<!--AVISO-->
+    </div>
+  </div>
+</section>

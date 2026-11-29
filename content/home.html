@@ -1,0 +1,180 @@
+<!-- ================= TOPO ================= -->
+<section class="hero" id="topo" aria-labelledby="h1">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 id="h1">Abra o seu MEI de graça, do jeito certo.</h1>
+      <p class="lead">Passo a passo, valor do boleto e ajuda do governo, em linguagem simples e conferidos em fontes oficiais. Atualizado em <time datetime="2026-11-29">29 de novembro de 2026</time>.</p>
+
+      <p class="tasks-title" id="tasks-t">O que você quer fazer?</p>
+      <div class="tasks" role="group" aria-labelledby="tasks-t">
+        <a class="task task--main" href="@como-abrir-mei"><b>Quero abrir o meu MEI</b><span>Passo a passo, sem pagar nada</span></a>
+        <a class="task" href="@quanto-paga-mei"><b>Quanto vou pagar?</b><span>Boleto e limite de faturamento</span></a>
+        <a class="task" href="@prazos-do-mei"><b>Já sou MEI</b><span>Prazos do mês e do ano</span></a>
+      </div>
+
+      <p class="hero-trust">Abrir o MEI não custa nada. Tudo é feito no Portal do Empreendedor, em <strong>gov.br/mei</strong>. Este site não cobra taxa e não abre MEI por você.</p>
+    </div>
+
+    <aside class="printer" aria-label="Simulador do valor mensal do MEI">
+      <div class="slot" aria-hidden="true"></div>
+      <div class="receipt">
+        <h2 class="receipt-title">Quanto o MEI paga por mês</h2>
+        <p class="receipt-sub">Escolha e veja o valor do boleto.</p>
+
+        <fieldset class="opts-group">
+          <legend>Sua atividade</legend>
+          <div class="opts">
+            <label><input type="radio" name="atv" value="comercio" checked><span>Comércio ou indústria</span></label>
+            <label><input type="radio" name="atv" value="servicos"><span>Serviços</span></label>
+            <label><input type="radio" name="atv" value="ambos"><span>Comércio e serviços</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="opts-group">
+          <legend>Ano</legend>
+          <div class="opts">
+            <label><input type="radio" name="ano" value="2026" checked><span>2026 (vale hoje)</span></label>
+            <label><input type="radio" name="ano" value="2027"><span>2027 (previsão)</span></label>
+          </div>
+        </fieldset>
+
+        <dl class="lines" aria-live="polite">
+          <div class="line"><dt>INSS (5% do salário mínimo)</dt><dd data-f="inss">R$ 81,05</dd></div>
+          <div class="line" data-row="icms"><dt>ICMS (imposto do estado)</dt><dd data-f="icms">R$ 1,00</dd></div>
+          <div class="line" data-row="iss" hidden><dt>ISS (imposto da prefeitura)</dt><dd data-f="iss">R$ 5,00</dd></div>
+          <div class="line total"><dt>Total do boleto (DAS)</dt><dd data-f="total">R$ 82,05</dd></div>
+        </dl>
+        <p class="receipt-note" data-f="note">Salário mínimo de R$ 1.621 (vale hoje). O valor é o mesmo se você vender muito ou nada, e vence todo dia 20.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="alert" aria-label="Novidade importante">
+  <div class="wrap alert-in">
+    <p><strong>O limite de faturamento do MEI vai subir, mas só em 2027.</strong> Hoje o MEI pode faturar até <mark>R$ 81 mil</mark> por ano. Em 2027 passa para <mark>R$ 110 mil</mark> e em 2028 para <mark>R$ 140 mil</mark>.</p>
+    <a class="btn btn--light" href="@limite-de-faturamento-mei">Ver o limite</a>
+  </div>
+</section>
+
+<!-- ================= POR ONDE COMEÇAR ================= -->
+<section class="sec" id="comecar" aria-labelledby="h-comecar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-comecar">Por onde você quer começar?</h2>
+      <p>Escolha o assunto e vá direto ao ponto.</p>
+    </div>
+
+    <div class="grid-3">
+      <a class="card sc" href="@como-abrir-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-abrir"/></svg></span>
+        <h3>Abrir o MEI</h3>
+        <p>Passo a passo para abrir pela internet, sem pagar ninguém.</p>
+        <span class="fact">Custo para abrir: R$ 0</span>
+      </a>
+      <a class="card sc" href="@quanto-paga-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-pagar"/></svg></span>
+        <h3>Quanto eu pago</h3>
+        <p>Um boleto fixo por mês e um limite de quanto você pode faturar.</p>
+        <span class="fact">A partir de R$ 82,05 por mês</span>
+      </a>
+      <a class="card sc" href="@direitos-do-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-direitos"/></svg></span>
+        <h3>O que eu ganho</h3>
+        <p>Aposentadoria, auxílio-doença, salário-maternidade e mais.</p>
+        <span class="fact">Benefícios do INSS</span>
+      </a>
+      <a class="card sc" href="@prazos-do-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-prazos"/></svg></span>
+        <h3>Prazos do MEI</h3>
+        <p>O que pagar, anotar e entregar, mês a mês.</p>
+        <span class="fact">Declaração anual até 31 de maio</span>
+      </a>
+      <a class="card sc" href="@mei-e-clt">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-clt"/></svg></span>
+        <h3>CLT e MEI</h3>
+        <p>Tenho carteira assinada: posso abrir um MEI?</p>
+        <span class="fact">Pode, com cuidados</span>
+      </a>
+      <a class="card sc" href="@profissionais-liberais-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-liberal"/></svg></span>
+        <h3>Profissionais liberais</h3>
+        <p>Minha profissão pode ser MEI? E se não puder?</p>
+        <span class="fact">Veja quem pode e as saídas</span>
+      </a>
+      <a class="card sc" href="@ajuda-do-governo-para-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-governo"/></svg></span>
+        <h3>Ajuda do governo</h3>
+        <p>Crédito, perdão de dívidas e venda para órgãos públicos.</p>
+        <span class="fact">Perdão de dívidas a partir de 2027</span>
+      </a>
+      <a class="card sc" href="@duvidas">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-duvida"/></svg></span>
+        <h3>Dúvidas frequentes</h3>
+        <p>Sócio, funcionário, nota fiscal, baixa e mais, com a resposta direta.</p>
+        <span class="fact">Uma página por pergunta</span>
+      </a>
+      <a class="card sc sc--red" href="@golpes-mei">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-fake"/></svg></span>
+        <h3>Golpes contra o MEI</h3>
+        <p>Boleto falso, Pix “por engano” e outros golpes, explicados.</p>
+        <span class="fact">Antes de pagar, confira</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="nums" aria-label="Números rápidos do MEI">
+  <div class="wrap">
+    <ul class="nums-in">
+      <li><b>R$ 0</b><span>para abrir o MEI</span></li>
+      <li><b>R$ 82,05</b><span>boleto mensal a partir de, em 2026</span></li>
+      <li><b>R$ 81 mil</b><span>de faturamento por ano, em 2026</span></li>
+      <li><b>Dia 20</b><span>vencimento do boleto, todo mês</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= DÚVIDAS MAIS BUSCADAS ================= -->
+<section class="sec" id="perguntas" aria-labelledby="h-perguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-perguntas">As perguntas que mais aparecem</h2>
+      <p>Cada uma tem uma página com a resposta direta e o passo a passo.</p>
+    </div>
+    <div class="qlinks">
+      <a href="@mei-pode-ter-socio">MEI pode ter sócio?<span>Não, e o que fazer para trabalhar em dupla.</span></a>
+      <a href="@como-emitir-das-mei">Como emitir o DAS?<span>Boleto, Pix e débito automático.</span></a>
+      <a href="@mei-pode-ter-funcionario">MEI pode ter funcionário?<span>1 hoje, 2 a partir de 2027.</span></a>
+      <a href="@declaracao-anual-mei">Como fazer a declaração anual?<span>Prazo, passo a passo e multa.</span></a>
+      <a href="@como-dar-baixa-no-mei">Como dar baixa no MEI?<span>E o que acontece com as dívidas.</span></a>
+      <a href="@nota-fiscal-mei">MEI precisa de nota fiscal?<span>As regras de 2026 e 2027.</span></a>
+      <a href="@limite-de-faturamento-mei">Quanto o MEI pode faturar?<span>R$ 81 mil hoje, R$ 110 mil em 2027.</span></a>
+      <a href="@boleto-falso-das-mei">Como saber se o boleto é falso?<span>Sinais de alerta e como conferir.</span></a>
+      <a href="@mei-e-clt">Posso ser MEI e CLT?<span>E o seguro-desemprego?</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alert-red" aria-label="Alerta sobre golpes">
+  <div class="wrap">
+    <p><strong>Antes de pagar qualquer boleto do MEI, confira.</strong>
+    Ninguém manda o DAS por WhatsApp ou e-mail. Ele só sai no Portal do Empreendedor ou no app MEI.</p>
+    <a class="btn btn--light" href="@golpes-mei">Ver os golpes mais comuns</a>
+  </div>
+</section>
+
+<!-- ================= CHAMADAS ================= -->
+<section class="sec" id="comecar-agora" aria-label="Próximos passos" style="padding-block:clamp(48px,6vw,84px)">
+  <div class="wrap cta2">
+    <div class="cta-card cta-card--blue">
+      <h2>Quero abrir o meu MEI</h2>
+      <p>Veja o passo a passo e abra de graça, em gov.br/mei.</p>
+      <a class="btn btn--light" href="@como-abrir-mei">Ver o passo a passo</a>
+    </div>
+    <div class="cta-card cta-card--yellow">
+      <h2>Eu já sou MEI</h2>
+      <p>Confira os prazos, o valor do boleto e o que muda em 2027.</p>
+      <a class="btn btn--ink" href="@prazos-do-mei">Ver os prazos</a>
+    </div>
+  </div>
+</section>
