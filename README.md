@@ -27,6 +27,7 @@ O projeto já está configurado com **GitHub Actions** (`.github/workflows/deplo
 - `content/*.html`: corpo de cada página. Links internos usam `href="@slug#ancora"`.
 - `parts/style.css` e `parts/app.js`: visual e scripts, copiados para `assets/`.
 - `build.py`: monta cabeçalho, rodapé, SEO (JSON-LD, canonical, Open Graph), `sitemap.xml`, `robots.txt` e `404.html`.
+- `brand/`: identidade visual (logo, favicons, ícones, imagem de compartilhamento e prancha). O `build.py` copia `brand/favicon/` para a raiz do site e embute em cada página só os ícones de `brand/icones/sprite.svg` que ela usa. Veja `brand/LEIAME.md`.
 - `tools/`: verificações de qualidade (links, estouro de largura, teste de JavaScript, capturas de tela com Chrome headless).
 
 ## Antes de ativar anúncios ou estatísticas

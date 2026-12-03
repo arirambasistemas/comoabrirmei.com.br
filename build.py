@@ -96,23 +96,60 @@ NAV_MORE = [
     ("contato", "Contato"),
 ]
 
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-           "%3Crect width='64' height='64' rx='14' fill='%232142C8'/%3E"
-           "%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23FFE14D'%3Em%3C/text%3E%3C/svg%3E")
+# ------------------------------------------------------------------ identidade visual (pasta brand/)
+BRAND_DIR = ROOT / "brand"
+BRAND_BLUE = "#2142C8"
+OG_IMAGE = SITE + "/og-image.png"
+OG_ALT = "como abrir mei: abra o seu MEI de graça, do jeito certo."
+LOGO_URL = SITE + "/android-chrome-512x512.png"
+# selo da marca (usa o símbolo #icone-marca do sprite)
+MARCA = '<svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#icone-marca"/></svg>'
 
-SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></symbol>
-    <symbol id="i-pagar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.7.8-2.7 2 0 1.3 1.1 1.7 2.7 2.1 1.6.4 2.8.8 2.8 2.1 0 1.2-1.1 2-2.8 2-1.3 0-2.4-.5-2.9-1.5"/><path d="M12 6.4v1.6M12 16v1.6"/></symbol>
-    <symbol id="i-direitos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-prazos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-governo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5.5 10v8M9.8 10v8M14.2 10v8M18.5 10v8M3 20.5h18"/></symbol>
-    <symbol id="i-fake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9.5 16h-19z"/><path d="M12 10v4.5M12 17.3v.1"/></symbol>
-    <symbol id="i-clt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 13h18"/><path d="M11 13h2v2h-2z"/></symbol>
-    <symbol id="i-liberal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.2-5.5 7-5.5s6.4 1.9 7 5.5"/><path d="M12 14.5l-1.2 2.3 1.2 2 1.2-2z"/></symbol>
-    <symbol id="i-duvida" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17v.1"/></symbol>
-  </defs>
-</svg>"""
+
+def _load_symbols():
+    """Lê brand/icones/sprite.svg e devolve {id: markup do <symbol>}."""
+    txt = (BRAND_DIR / "icones" / "sprite.svg").read_text(encoding="utf-8")
+    return {m.group(1): m.group(0) for m in re.finditer(r'<symbol id="([^"]+)".*?</symbol>', txt, re.S)}
+
+
+SYMBOLS = _load_symbols()
+
+
+def sprite_for(doc):
+    """Sprite embutido só com os símbolos que a página usa (o selo do cabeçalho entra junto)."""
+    used = sorted({m.group(1) for m in re.finditer(r'<use href="#([^"]+)"', doc)})
+    body = "\n".join(SYMBOLS[i] for i in used if i in SYMBOLS)
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">\n'
+            + body + "\n</svg>")
+
+
+def root_file(name, depth, absolute=False):
+    """Arquivo na raiz do site (favicon, manifest...) visto de uma página com `depth` níveis."""
+    if absolute and not PREVIEW:
+        return f"/{name}"
+    return "../" * depth + name
+
+
+def head_icons(depth, absolute=False):
+    f = lambda n: root_file(n, depth, absolute)
+    return f"""<link rel="icon" href="{f('favicon.ico')}" sizes="48x48">
+<link rel="icon" href="{f('favicon.svg')}" type="image/svg+xml" sizes="any">
+<link rel="icon" href="{f('favicon-32x32.png')}" type="image/png" sizes="32x32">
+<link rel="icon" href="{f('favicon-16x16.png')}" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="{f('apple-touch-icon.png')}">
+<link rel="mask-icon" href="{f('safari-pinned-tab.svg')}" color="{BRAND_BLUE}">
+<link rel="manifest" href="{f('site.webmanifest')}">
+<meta name="msapplication-TileColor" content="{BRAND_BLUE}">
+<meta name="msapplication-config" content="{f('browserconfig.xml')}">"""
+
+
+def head_social():
+    return f"""<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{OG_IMAGE}">"""
 
 
 # ------------------------------------------------------------------ links
@@ -200,7 +237,7 @@ def header_html(depth, p, absolute=False):
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="{home}" aria-label="comoabrirmei.com.br, página inicial"><span>como abrir</span><b>mei</b></a>
+    <a class="brand" href="{home}" aria-label="comoabrirmei.com.br, página inicial">{MARCA}<span>como abrir</span><b>mei</b></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Seções do site">
       <ul>
@@ -217,7 +254,7 @@ def footer_html(depth, absolute=False):
     return f"""<footer>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="{r('home')}"><span>como abrir</span><b>mei</b></a>
+      <a class="brand" href="{r('home')}">{MARCA}<span>como abrir</span><b>mei</b></a>
       <p style="margin-top:14px">Guia independente sobre o Microempreendedor Individual. Este site não tem ligação com a Receita Federal, o governo federal, o INSS ou o Sebrae, e não cobra para abrir MEI.</p>
       <p>As informações são gerais e não substituem um contador. Leis e valores mudam: confirme sempre nos canais oficiais.</p>
     </div>
@@ -353,12 +390,17 @@ def page_head(p):
 """
 
 
+ORG = {"@type": "Organization", "name": BRAND, "url": SITE + "/",
+       "logo": {"@type": "ImageObject", "url": LOGO_URL, "width": 512, "height": 512}}
+
+
 def jsonld(p):
     slug = p["slug"]
     graph = []
     if slug == "home":
         graph.append({"@type": "WebSite", "name": BRAND, "url": SITE + "/", "inLanguage": "pt-BR",
                       "description": p["desc"]})
+        graph.append(ORG)
     else:
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}]
         for c in crumbs_of(p):
@@ -368,7 +410,7 @@ def jsonld(p):
         graph.append({"@type": "Article" if p["kind"] == "article" else "WebPage",
                       "headline": p["h1"], "name": p["h1"], "description": p["desc"], "inLanguage": "pt-BR",
                       "url": canonical(slug), "dateModified": UPDATED_ISO,
-                      "publisher": {"@type": "Organization", "name": BRAND, "url": SITE + "/"}})
+                      "publisher": ORG})
     faq = list(p.get("faq") or [])
     if slug == "duvidas":
         faq = [(q, a) for q, a, *_ in FAQ]
@@ -400,8 +442,8 @@ def document(p, main_html, depth, absolute=False, noindex=False):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical(slug)}">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="{FAVICON}">
+{head_social()}
+{head_icons(depth, absolute)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -410,7 +452,7 @@ def document(p, main_html, depth, absolute=False, noindex=False):
 <script type="application/ld+json">{jsonld(p)}</script>
 </head>
 <body>
-{SPRITE}
+<!--SPRITE-->
 
 {header_html(depth, p, absolute)}
 <main id="conteudo">
@@ -424,6 +466,7 @@ def document(p, main_html, depth, absolute=False, noindex=False):
 </html>
 """
     doc = doc.replace("<!--AVISO-->", AVISO)
+    doc = doc.replace("<!--SPRITE-->", sprite_for(doc))
     return resolve_links(doc, depth, absolute)
 
 
@@ -518,13 +561,13 @@ def build_404():
 <title>Página não encontrada | {BRAND}</title>
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#101A3F">
-<link rel="icon" href="{FAVICON}">
+{head_icons(0, True)}
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset('style.css', 0, True)}">
 <script>document.documentElement.className+=' js'</script>
 </head>
 <body>
-{SPRITE}
+<!--SPRITE-->
 {header_html(0, p, True)}
 <main id="conteudo">
 {main}
@@ -535,6 +578,7 @@ def build_404():
 </body>
 </html>
 """
+    doc = doc.replace("<!--SPRITE-->", sprite_for(doc))
     return resolve_links(doc, 0, True)
 
 
@@ -544,6 +588,10 @@ def main():
     (OUT / "assets").mkdir(parents=True)
     shutil.copy(ROOT / "parts" / "style.css", OUT / "assets" / "style.css")
     shutil.copy(ROOT / "parts" / "app.js", OUT / "assets" / "app.js")
+    # favicons, manifest e og-image vão para a raiz do site
+    for f in sorted((BRAND_DIR / "favicon").iterdir()):
+        if f.is_file() and f.suffix not in (".html", ".md"):
+            shutil.copy(f, OUT / f.name)
 
     urls = []
     for p in PAGES:

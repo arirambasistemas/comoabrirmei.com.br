@@ -45,7 +45,8 @@ time{white-space:nowrap}
 /* ---------- topo ---------- */
 .top{position:sticky;top:0;z-index:50;background:rgba(251,252,254,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;justify-content:space-between;min-height:var(--top-h);gap:16px}
-.brand{font:800 1.45rem/1 var(--font-d);color:var(--ink);text-decoration:none;letter-spacing:-.03em;display:inline-flex;gap:.28em;align-items:baseline}
+.brand{font:800 1.45rem/1 var(--font-d);color:var(--ink);text-decoration:none;letter-spacing:-.03em;display:inline-flex;gap:.28em;align-items:center}
+.brand-mark{width:1.75em;height:1.75em;flex:none;margin-right:.14em}
 .brand b{color:var(--blue);font-weight:900}
 .brand:hover{color:var(--ink)}
 .menu-btn{display:none;font:800 1rem var(--font-d);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:.45em .95em;cursor:pointer}
@@ -136,9 +137,9 @@ section[id]{scroll-margin-top:var(--top-h)}
 /* atalhos */
 .sc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
 .sc:hover{transform:translateY(-4px);border-color:var(--blue);color:var(--ink)}
-.sc .ico{width:56px;height:56px;border-radius:16px;background:var(--hl);display:grid;place-items:center;color:var(--ink);margin-bottom:10px}
-.sc .ico svg{width:30px;height:30px}
-.sc--red .ico{background:#FCE3E6;color:var(--red)}
+.sc .ico{width:64px;height:64px;border-radius:18px;background:var(--soft);display:grid;place-items:center;margin-bottom:10px}
+.sc .ico svg{width:46px;height:46px}
+.sc--red .ico{background:#FCE3E6}
 .sc p{margin:0;color:var(--ink-2)}
 .sc .fact{margin-top:auto;padding-top:14px;border-top:2px dashed var(--line);font:800 1rem var(--font-d);color:var(--blue)}
 .sc p+.fact{margin-top:14px}
@@ -343,7 +344,7 @@ footer :focus-visible{outline-color:var(--hl)}
 @media (max-width:760px){
   .cols-2,.grid-2,.grid-3,.steps,.chal,.calc-grid,.faq,.cta2{grid-template-columns:minmax(0,1fr)}
   .tasks{grid-template-columns:minmax(0,1fr)}
-  .sc{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:start}
+  .sc{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:start}
   .sc .ico{grid-row:1/4;margin:0}
   .sc h3,.sc p,.sc .fact{grid-column:2}
   .sc .fact{margin-top:8px;padding-top:10px;font-size:.95rem}
