@@ -16,10 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # 1) Gera o site, confere os links e sobe o artefato do Pages.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -43,6 +41,35 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "./dist"
+
+  # 2) Publica. Fica num job separado de propósito: quando o deploy rodava no mesmo job,
+  #    ele começava no mesmo segundo em que o artefato era criado e a API do GitHub às vezes
+  #    ainda não o listava ("No artifacts named github-pages were found").
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for the Pages artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 15); do
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.total_count' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then
+              echo "Artifact found (try $i)."
+              exit 0
+            fi
+            echo "Artifact not listed yet (try $i of 15); waiting 4s..."
+            sleep 4
+          done
+          echo "::warning::Artifact still not listed after 60s; trying the deploy anyway."
 
       - name: Deploy to GitHub Pages
         id: deployment
